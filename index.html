@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="referrer" content="no-referrer">
+<title>民航信息安全科普</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{background:#081420}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:radial-gradient(120% 80% at 50% 0%,#14324d 0%,#0b1c2c 48%,#081420 100%);
+    color:#eaf2fb;min-height:100vh;padding:20px 14px 44px;
+  }
+  .wrap{max-width:880px;margin:0 auto}
+  .kicker{
+    display:inline-block;font-size:11px;letter-spacing:2px;color:#57b6ff;font-weight:600;
+    background:rgba(87,182,255,.12);border:1px solid rgba(87,182,255,.28);
+    padding:4px 10px;border-radius:20px;margin-bottom:12px;
+  }
+  h1{font-size:23px;line-height:1.4;font-weight:700;letter-spacing:.5px;margin-bottom:8px}
+  .sub{font-size:13px;color:#8fabc7;line-height:1.75;margin-bottom:18px}
+  .player{
+    position:relative;width:100%;background:#000;border-radius:16px;overflow:hidden;
+    box-shadow:0 16px 44px rgba(0,0,0,.55),0 0 0 1px rgba(87,182,255,.18) inset;
+  }
+  .player::before{
+    content:"";display:block;padding-top:56.25%;
+  }
+  .player video{
+    position:absolute;top:0;left:0;width:100%;height:100%;display:block;background:#000;
+  }
+  .loading{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    color:#7d97b3;font-size:13px;letter-spacing:1px;
+  }
+  .tip{margin-top:12px;font-size:12px;color:#7a93ad;text-align:center;line-height:1.7}
+  .card{
+    margin-top:24px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);
+    border-radius:16px;padding:18px 18px 6px;backdrop-filter:blur(6px);
+  }
+  .card h2{font-size:14px;color:#57b6ff;margin-bottom:14px;font-weight:600;letter-spacing:1px}
+  .row{display:flex;gap:10px;margin-bottom:15px;align-items:flex-start}
+  .idx{
+    flex:none;width:22px;height:22px;border-radius:7px;background:rgba(87,182,255,.15);
+    color:#57b6ff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;
+    margin-top:1px;
+  }
+  .row p{font-size:13px;line-height:1.7;color:#bdd2e5}
+  .row p b{color:#fff;font-weight:600}
+  .meta{margin-top:22px;font-size:12px;color:#65809b;line-height:1.9;text-align:center}
+  .meta span{color:#93aec9}
+  .foot{height:1px;background:linear-gradient(90deg,transparent,rgba(87,182,255,.3),transparent);margin:22px 0 16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <span class="kicker">信息安全科普 · 民航领域</span>
+  <h1>民航信息安全科普</h1>
+  <p class="sub">从数据价值到真实泄露事件，从法规制度到个人防护动作，看清民航信息安全为什么与你有关。</p>
+
+  <div class="player">
+    <video id="v" controls playsinline webkit-playsinline x5-playsinline preload="metadata"></video>
+    <div class="loading" id="loading">视频加载中…</div>
+  </div>
+  <p class="tip">点击画面播放，支持全屏与进度拖动</p>
+
+  <div class="card">
+    <h2>内容结构</h2>
+    <div class="row"><div class="idx">1</div><p><b>问题</b>　民航信息系统里存着哪些数据，为什么值得被攻击</p></div>
+    <div class="row"><div class="idx">2</div><p><b>证据</b>　离港、订座分销、行李、空管数据链路与多起真实泄露事件</p></div>
+    <div class="row"><div class="idx">3</div><p><b>制度</b>　网络安全法、数据安全法、个人信息保护法与民航等级保护要求</p></div>
+    <div class="row"><div class="idx">4</div><p><b>行动</b>　旅客与从业人员各自可落地的防护动作</p></div>
+  </div>
+
+  <div class="foot"></div>
+  <div class="meta">
+    智慧应急技术课程实验作品 · 信息技术与通用技术<br>
+    <span>短视频 · 图文画面 + 配音 + 字幕</span>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  // 依次尝试常见视频文件名，命中哪个用哪个（同名文件放在本页面同一目录即可）
+  var CANDIDATES = ['video.mp4', 'a.mp4', 'movie.mp4', '1.mp4', 'main.mp4'];
+  var v = document.getElementById('v');
+  var loading = document.getElementById('loading');
+
+  function pick(i) {
+    if (i >= CANDIDATES.length) {
+      loading.textContent = '未找到视频文件，请将视频放在本页面同一目录';
+      return;
+    }
+    var url = CANDIDATES[i];
+    fetch(url, { method: 'HEAD' })
+      .then(function (r) {
+        if (r.ok) {
+          v.src = url;
+          loading.style.display = 'none';
+          v.load();
+        } else {
+          pick(i + 1);
+        }
+      })
+      .catch(function () { pick(i + 1); });
+  }
+
+  v.addEventListener('error', function () {
+    loading.style.display = 'flex';
+    loading.textContent = '视频加载失败，请检查文件是否与页面同目录';
+  });
+
+  function tryPlay() {
+    var p = v.play();
+    if (p && p.catch) { p.catch(function () {}); }
+  }
+  document.addEventListener('WeixinJSBridgeReady', tryPlay, false);
+  v.addEventListener('canplay', function () { loading.style.display = 'none'; });
+  v.addEventListener('click', function () { if (v.paused) { tryPlay(); } else { v.pause(); } });
+
+  pick(0);
+})();
+</script>
+</body>
+</html>
